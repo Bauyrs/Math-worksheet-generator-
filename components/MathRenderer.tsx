@@ -10,21 +10,30 @@ interface MathRendererProps {
 
 const MathRenderer: React.FC<MathRendererProps> = ({ content, className = "" }) => {
   return (
-    <div className={`font-serif text-slate-800 ${className}`}>
+    <div 
+      className={`font-serif text-slate-800 w-full min-w-0 break-words whitespace-normal ${className}`} 
+    >
       <ReactMarkdown
         remarkPlugins={[remarkMath]}
         rehypePlugins={[[rehypeKatex, { throwOnError: false }]]}
         components={{
-          // Render paragraphs as divs to allow block-level math (divs) inside them without HTML validation issues
-          p: ({ children }) => <div className="mb-2 leading-relaxed">{children}</div>,
-          // Styling for display math containers to allow scrolling if too wide
+          // Standard paragraph with relaxed leading for readability
+          p: ({ children }) => (
+            <div className="mb-2 last:mb-0 leading-relaxed">
+              {children}
+            </div>
+          ),
+          // Handle display math specially to allow scrolling if absolutely necessary, but keep flow
           div: ({ node, className, children, ...props }) => {
             if (className?.includes('math-display')) {
-               return <div className="overflow-x-auto py-2 my-1 text-center" {...props}>{children}</div>
+               return (
+                 <div className="overflow-x-auto py-3 my-1 text-center w-full max-w-full no-scrollbar" {...props}>
+                   {children}
+                 </div>
+               );
             }
-            return <div className={`${className} overflow-x-auto`} {...props}>{children}</div>
+            return <div className={className} {...props}>{children}</div>
           },
-          // Handling bold text within steps
           strong: ({children}) => <span className="font-bold text-slate-900">{children}</span>
         }}
       >

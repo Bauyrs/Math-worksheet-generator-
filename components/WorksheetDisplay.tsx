@@ -303,19 +303,25 @@ const WorksheetDisplay: React.FC<WorksheetDisplayProps> = ({ data, currentInstru
                       </div>
                   </div>
                   
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12 flex-1">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8 flex-1">
                     {level.problems.map((problem) => (
-                      <div key={problem.id} className="break-inside-avoid">
-                        <div className="flex gap-4 h-full flex-col">
-                          <div className="flex gap-4">
-                             <span className="font-bold text-slate-400 pt-3 text-lg w-8">{problem.id}.</span>
-                             <div className="flex-1 bg-slate-50 rounded-xl p-6 border border-slate-100 min-h-[100px] flex items-center">
-                               <MathRenderer content={problem.question} />
+                      <div key={problem.id} className="break-inside-avoid w-full min-w-0">
+                        {/* Wrapper with h-auto to allow expansion */}
+                        <div className="flex gap-4 flex-col h-auto">
+                          <div className="flex gap-4 w-full">
+                             <span className="font-bold text-slate-400 pt-3 text-lg w-8 shrink-0">{problem.id}.</span>
+                             {/* Card: Strict CSS constraints for text wrapping with overflow-hidden */}
+                             <div 
+                              className="flex-1 min-w-0 w-full bg-slate-50 rounded-xl p-6 sm:p-8 border border-slate-100 h-auto min-h-[150px] flex flex-col overflow-hidden"
+                             >
+                               <div className="w-full max-w-full flex-1">
+                                 <MathRenderer content={problem.question} />
+                               </div>
                              </div>
                           </div>
                           {/* Workspace lines for PDF */}
                           {isPdfGenerating && (
-                            <div className="flex-1 mt-2 min-h-[100px] border-b border-slate-200 border-dashed relative">
+                            <div className="flex-1 mt-2 min-h-[100px] border-b border-slate-200 border-dashed relative w-full">
                               <span className="absolute bottom-1 right-1 text-[9px] text-slate-300 uppercase tracking-widest">Workspace</span>
                             </div>
                           )}
@@ -355,9 +361,11 @@ const WorksheetDisplay: React.FC<WorksheetDisplayProps> = ({ data, currentInstru
 
              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {data.levels.flatMap(l => l.problems).map((problem) => (
-                  <div key={problem.id} className="p-4 border border-slate-200 rounded-lg break-inside-avoid">
+                  <div key={problem.id} className="p-4 border border-slate-200 rounded-lg break-inside-avoid w-full h-auto flex flex-col overflow-hidden">
                     <div className="text-xs font-bold text-slate-400 uppercase mb-2">Problem {problem.id}</div>
-                    <MathRenderer content={problem.answer} className="text-lg" />
+                    <div className="w-full max-w-full flex-1 min-w-0">
+                       <MathRenderer content={problem.answer} className="text-lg w-full" />
+                    </div>
                   </div>
                 ))}
              </div>
@@ -386,29 +394,31 @@ const WorksheetDisplay: React.FC<WorksheetDisplayProps> = ({ data, currentInstru
                     </h3>
                     <div className="space-y-8">
                       {level.problems.map((problem) => (
-                        <div key={problem.id} className="break-inside-avoid border-l-4 border-slate-100 pl-6 py-2">
+                        <div key={problem.id} className="break-inside-avoid border-l-4 border-slate-100 pl-6 py-2 w-full overflow-hidden">
                           <div className="flex items-center gap-3 mb-4">
                             <span className="bg-slate-900 text-white text-xs font-bold px-2 py-1 rounded">#{problem.id}</span>
-                            <div className="text-slate-500 text-sm">Original Equation:</div>
-                            <MathRenderer content={problem.question} className="text-sm" />
+                            <div className="text-slate-500 text-sm shrink-0">Original Equation:</div>
+                            <MathRenderer content={problem.question} className="text-sm flex-1 min-w-0" />
                           </div>
                           
                           <div className="space-y-4">
                             {problem.steps.map((step, sIdx) => (
-                              <div key={sIdx} className="flex gap-4 text-slate-700">
+                              <div key={sIdx} className="flex gap-4 text-slate-700 w-full">
                                 <div className="w-6 h-6 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 border border-teal-100">
                                   {sIdx + 1}
                                 </div>
-                                <div className="flex-1">
-                                  <MathRenderer content={step} />
+                                <div className="flex-1 min-w-0">
+                                  <MathRenderer content={step} className="w-full" />
                                 </div>
                               </div>
                             ))}
                           </div>
                           
-                          <div className="mt-6 flex items-center gap-3 bg-green-50 p-3 rounded-lg border border-green-100 w-fit">
-                            <span className="text-green-700 font-bold text-sm uppercase tracking-wider">Answer:</span>
-                            <MathRenderer content={problem.answer} className="text-lg font-bold text-slate-900" />
+                          <div className="mt-6 flex items-center gap-3 bg-green-50 p-3 rounded-lg border border-green-100 w-fit max-w-full overflow-hidden">
+                            <span className="text-green-700 font-bold text-sm uppercase tracking-wider shrink-0">Answer:</span>
+                            <div className="flex-1 min-w-0">
+                               <MathRenderer content={problem.answer} className="text-lg font-bold text-slate-900" />
+                            </div>
                           </div>
                         </div>
                       ))}

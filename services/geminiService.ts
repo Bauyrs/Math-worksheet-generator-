@@ -25,18 +25,18 @@ const worksheetSchema: Schema = {
                 id: { type: Type.INTEGER, description: "Problem number" },
                 question: { 
                   type: Type.STRING, 
-                  description: "The math equation. MUST use LaTeX BLOCK syntax ($$ ... $$). NEVER use inline ($)." 
+                  description: "The math problem. Use BLOCK ($$) for main equations, and INLINE ($) for variables/text." 
                 },
                 answer: { 
                   type: Type.STRING, 
-                  description: "The answer. MUST use LaTeX BLOCK syntax ($$ ... $$)." 
+                  description: "The answer. Use BLOCK ($$) or INLINE ($) as appropriate." 
                 },
                 steps: { 
                   type: Type.ARRAY, 
                   description: "Detailed step-by-step solution.",
                   items: {
                     type: Type.STRING,
-                    description: "One step. STRICTLY FORMAT ALL MATH/NUMBERS WITH DOUBLE DOLLAR SIGNS ($$ x $$). NEVER USE SINGLE $."
+                    description: "One step. Use INLINE ($) for numbers/vars to ensure text flows/wraps correctly."
                   }
                 }
               },
@@ -67,26 +67,23 @@ export const generateWorksheet = async (topic: string, instructions?: string): P
     1. Create exactly 3 LEVELS of difficulty.
     2. Each level must have exactly 6 PROBLEMS.
     
-    CRITICAL FORMATTING RULES (LATINX FORM / BLOCK LATEX ONLY):
-    - **ABSOLUTELY NO INLINE MATH ($)**: You are strictly FORBIDDEN from using single dollar signs.
-    - **USE DISPLAY BLOCK LATEX ($$) FOR EVERYTHING**: Every single mathematical term, variable, number, or equation MUST be wrapped in double dollar signs ($$).
-    - **NO PLAIN TEXT MATH**: Do not write "x = 5" in plain text. Write "$$ x = 5 $$".
-    - Even for simple numbers in steps, use LaTeX blocks: "Divide by $$ 2 $$".
+    FORMATTING RULES (LATEX):
+    - **USE INLINE MATH ($...$) FOR FLOW**: For variables ($x$), numbers ($5$), or short terms ($2x$) inside a sentence, ALWAYS use single dollar signs. This allows the text to wrap and drop to the next line properly.
+    - **USE BLOCK MATH ($$...$$) FOR EMPHASIS**: Use double dollar signs for the main equation or the final answer to center it on its own line.
+    - **NO PLAIN TEXT MATH**: Do not write "x = 5" in plain text. Write "$x = 5$" or "$$ x = 5 $$".
     
-    CORRECT STEP EXAMPLES:
-    - "First, subtract $$ 5 $$ from both sides."
-    - "We get: $$ 2x = 10 $$"
-    - "The solution is $$ x = 5 $$"
+    CORRECT STEP EXAMPLES (Good Text Flow):
+    - "First, subtract $5$ from both sides to isolate the variable." (Uses inline math, text wraps normally)
+    - "We get the equation: $$ 2x = 10 $$" (Uses block math for the result)
+    - "Finally, divide by $2$ to find that $x = 5$."
     
-    INCORRECT EXAMPLES (DO NOT DO THIS):
-    - "First, subtract 5 from both sides." (Plain text number)
-    - "We get: $ 2x = 10 $" (Inline math - FORBIDDEN)
-    - "The solution is x = 5" (Plain text variable)
+    INCORRECT EXAMPLES (Bad Flow):
+    - "First, subtract $$ 5 $$ from both sides." (This breaks the line at '5' and looks disjointed)
 
     CONTENT REQUIREMENTS:
-    - Problems: The 'question' field should be strictly the equation/problem wrapped in $$ ... $$.
-    - Answers: The final result in LaTeX display mode $$ ... $$.
-    - Steps: A clear, logical breakdown.
+    - Problems: Clear mathematical questions.
+    - Answers: The final result.
+    - Steps: Logical breakdown using inline math for the narrative and block math for key equations.
   `;
 
   try {

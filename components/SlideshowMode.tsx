@@ -135,8 +135,7 @@ const SlideshowMode: React.FC<SlideshowModeProps> = ({ data, onClose }) => {
     }
   };
 
-  // Keyboard support (Only works for the "Active" / Left side in single, or Left side in split if focused? 
-  // For simplicity, Arrow keys control Left side in single mode. In split mode, maybe disable or just control left?)
+  // Keyboard support
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (viewMode === 'single') {
@@ -200,11 +199,11 @@ const SlideshowMode: React.FC<SlideshowModeProps> = ({ data, onClose }) => {
           </span>
         </div>
 
-        {/* Question Area */}
-        <div className={`bg-white p-8 flex flex-col items-center justify-center transition-all duration-500 ${showSol ? 'h-1/3 min-h-[200px] shadow-lg z-10' : 'h-full'}`}>
+        {/* Question Area - Scaled down to 3xl for safety */}
+        <div className={`bg-white p-8 flex flex-col items-center justify-center transition-all duration-500 overflow-y-auto ${showSol ? 'h-1/3 min-h-[200px] shadow-lg z-10' : 'h-full'}`}>
           <MathRenderer 
             content={slide.question} 
-            className={`text-slate-800 transition-all duration-300 ${showSol ? 'text-3xl' : 'text-5xl'}`} 
+            className={`text-slate-800 w-full text-center transition-all duration-300 ${showSol ? 'text-xl' : 'text-3xl'}`} 
           />
         </div>
 
@@ -255,16 +254,16 @@ const SlideshowMode: React.FC<SlideshowModeProps> = ({ data, onClose }) => {
           <div className="flex-1 overflow-y-auto bg-slate-50 p-8 animate-in slide-in-from-top-4 fade-in duration-300">
              <div className="max-w-xl mx-auto space-y-6">
                 {slide.steps.map((step, idx) => (
-                  <div key={idx} className="flex gap-3 text-slate-700">
+                  <div key={idx} className="flex gap-3 text-slate-700 w-full">
                     <span className="flex-shrink-0 w-6 h-6 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-xs font-bold mt-1">
                       {idx + 1}
                     </span>
-                    <MathRenderer content={step} className="text-xl" />
+                    <MathRenderer content={step} className="text-lg w-full" />
                   </div>
                 ))}
-                <div className="mt-8 p-4 bg-white rounded-lg border border-teal-100 shadow-sm">
+                <div className="mt-8 p-4 bg-white rounded-lg border border-teal-100 shadow-sm w-full">
                   <div className="text-xs font-bold text-teal-600 uppercase tracking-wider mb-1">Answer</div>
-                  <MathRenderer content={slide.answer} className="text-2xl font-bold" />
+                  <MathRenderer content={slide.answer} className="text-xl font-bold w-full" />
                 </div>
              </div>
           </div>
@@ -381,7 +380,7 @@ const SlideshowMode: React.FC<SlideshowModeProps> = ({ data, onClose }) => {
                     <div className="w-full max-w-4xl px-8 py-20 flex flex-col items-center text-center">
                        <MathRenderer 
                          content={currentSlideLeft.question} 
-                         className={`font-medium text-slate-800 transition-all duration-500 ${showSingleSolution ? 'text-4xl' : 'text-6xl'}`} 
+                         className={`font-medium text-slate-800 w-full transition-all duration-500 ${showSingleSolution ? 'text-3xl' : 'text-4xl'}`} 
                        />
                     </div>
                  </div>
@@ -396,14 +395,14 @@ const SlideshowMode: React.FC<SlideshowModeProps> = ({ data, onClose }) => {
                        <h3 className="text-2xl font-bold text-slate-800 mb-8 border-b pb-4">Step-by-Step Solution</h3>
                        <div className="space-y-8">
                            {currentSlideLeft.steps.map((step, idx) => (
-                             <div key={idx} className="pl-6 border-l-2 border-teal-200">
+                             <div key={idx} className="pl-6 border-l-2 border-teal-200 w-full">
                                <div className="text-xs font-bold uppercase text-teal-600 mb-1">Step {idx + 1}</div>
-                               <MathRenderer content={step} className="text-xl" />
+                               <MathRenderer content={step} className="text-xl w-full" />
                              </div>
                            ))}
-                           <div className="p-6 bg-teal-50 rounded-xl border border-teal-100 mt-8">
+                           <div className="p-6 bg-teal-50 rounded-xl border border-teal-100 mt-8 w-full">
                              <div className="text-xs font-bold text-teal-800 uppercase mb-2">Final Answer</div>
-                             <MathRenderer content={currentSlideLeft.answer} className="text-3xl font-bold text-slate-900" />
+                             <MathRenderer content={currentSlideLeft.answer} className="text-3xl font-bold text-slate-900 w-full" />
                            </div>
                        </div>
                     </div>
